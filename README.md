@@ -1,71 +1,27 @@
+# Node CRUD
 
---------------------------------------------------------------------------
-|             CRUD Operation using NodeJS / ExpressJS / MySQL            |
---------------------------------------------------------------------------
+A local Node.js, Express, and MySQL demo for listing, adding, editing, and deleting users through EJS forms.
 
-Step 1 : install nodejs in your system and run follwoing comment 
-			npm init
-		
-Step 2 : Install Requred packages using NPM
+## Set up the database
 
-			npm install --save express mysql body-parser ejs
-			npm install -g nodemon (optional - used to run app.js automatically while any file content changes)
-		
-Step 3 : Add follwoing code in app.js
-		
-			const path = require('path');
-			const express = require('express');
-			const ejs = require('ejs');
-			const bodyParser = require('body-parser');
-			const mysql = require('mysql');
-			const app = express();
+Start a local MySQL server and create a `node_crud` database with a `users` table. There is no schema or migration script in this repository. The app expects these columns:
 
-			// Server Listening
-			app.listen(3000, () => {
-				console.log('Server is running at port 3000');
-			});
-			
-			nodemon app (OR) npm start
-		
-Step 4 : Create Database Connection 
+| Column | Used for |
+| --- | --- |
+| `id` | Numeric primary key generated on insert; the app does not supply it. |
+| `name` | User's name. |
+| `email` | User's email address. |
+| `phone_no` | User's phone number; use a text column to preserve formatting. |
 
-			const mysql=require('mysql');
-			
-			const connection=mysql.createConnection({
-			  host:'localhost',
-			  user:'root',
-			  password:'',
-			  database:'node_crud'
-			});
-			
-			connection.connect(function(error){
-			  if(!!error) console.log(error);
-			  else console.log('Database Connected!');
-			}); 
+The connection is configured directly in `app.js`, not through environment variables. Change the example credentials to match a dedicated local MySQL user with access to `node_crud`.
 
-Setp 5 : Define view engin with ejs / public path / view files path / bodyParser
+## Run locally
 
-			//set views file
-			app.set('views',path.join(__dirname,'views'));
-			
-			//set view engine
-			app.set('view engine', 'ejs');
-			app.use(bodyParser.json());
-			app.use(bodyParser.urlencoded({ extended: false }));
+With Node.js and npm installed, run from the repository root:
 
-Setp 6 : Define index path with '/' and HTML file
-			
-			//route for user index page
-			app.get('/',(req, res) => {
-				res.render('user_index', {
-					title: 'CRUD Operation using NodeJS / ExpressJS / MySQL '
-				});
-			});
+```sh
+npm install
+node app.js
+```
 
-Setp 7 : Run a server and check with Browser
-
-			npm start (OR) nodemon app
-
-			http://localhost:3000/
-			
-Step 8 : Get value from database and show in HTML table using ExpressJS / MySQL
+Open [http://localhost:3000](http://localhost:3000) for the user list. `/add` opens the creation form and `/edit/:userId` opens the edit form. This demo has no authentication and is not suitable for public deployment.
